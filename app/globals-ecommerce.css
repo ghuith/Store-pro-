@@ -1,0 +1,392 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+  color: #333;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes imageZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes scrollFade {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Product Card Animations */
+.product-card {
+  animation: fadeInUp 0.6s ease-out forwards;
+  transition: all 0.3s ease;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-card:nth-child(1) { animation-delay: 0.1s; }
+.product-card:nth-child(2) { animation-delay: 0.2s; }
+.product-card:nth-child(3) { animation-delay: 0.3s; }
+.product-card:nth-child(4) { animation-delay: 0.4s; }
+.product-card:nth-child(5) { animation-delay: 0.5s; }
+.product-card:nth-child(6) { animation-delay: 0.6s; }
+.product-card:nth-child(7) { animation-delay: 0.7s; }
+.product-card:nth-child(8) { animation-delay: 0.8s; }
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Product Image Container */
+.product-image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  height: 250px;
+  background: #f0f0f0;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card:hover .product-image {
+  animation: imageZoom 0.5s ease-out forwards;
+}
+
+/* Badge Animations */
+.badge-new {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  animation: pulse 2s infinite;
+  z-index: 10;
+}
+
+/* Header Animation */
+.header {
+  animation: slideInDown 0.6s ease-out;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header h1 {
+  font-weight: 700;
+  font-size: 2.5rem;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+.header p {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  margin: 5px 0 0 0;
+}
+
+/* Skeleton Loader Animation */
+.skeleton-loader {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+  border-radius: 8px;
+}
+
+.skeleton-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Product Info Animation */
+.product-info {
+  animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+/* Price Animation */
+.product-price {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #667eea;
+  animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 1rem;
+  margin-right: 10px;
+}
+
+/* Button Animation */
+.btn-add-cart {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease-out 0.5s both;
+}
+
+.btn-add-cart:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(102, 126, 234, 0.4);
+  color: white !important;
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.btn-add-cart:active {
+  animation: bounce 0.5s;
+}
+
+/* Filter Section */
+.filter-section {
+  animation: slideInLeft 0.6s ease-out;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.filter-section h5 {
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.filter-option {
+  transition: all 0.3s ease;
+  padding: 10px 0;
+}
+
+.filter-option:hover {
+  padding-left: 10px;
+  color: #667eea;
+}
+
+/* Loading Spinner */
+.spinner-border {
+  color: #667eea !important;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Scroll Animation */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(50px);
+  animation: scrollFade 0.6s ease-out forwards;
+}
+
+/* Search Bar Animation */
+.search-bar {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.search-bar input {
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  padding: 10px 15px;
+  transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  outline: none;
+}
+
+/* Footer Animation */
+.footer {
+  animation: slideInUp 0.6s ease-out;
+  background: #333;
+  color: white;
+  padding: 30px 0;
+  margin-top: 50px;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* Rating Stars */
+.stars {
+  color: #ffc107;
+  font-size: 0.9rem;
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+/* Stock Status */
+.stock-status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  animation: pulse 1.5s infinite;
+}
+
+.in-stock {
+  color: #28a745;
+}
+
+.out-of-stock {
+  color: #dc3545;
+}
+
+/* Container Animation */
+.products-container {
+  animation: fadeInUp 0.6s ease-out 0.2s both;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .product-card {
+    margin-bottom: 20px;
+  }
+
+  .search-bar {
+    margin-bottom: 20px;
+  }
+
+  .filter-section {
+    margin-bottom: 20px;
+  }
+}
+
+/* Toast/Alert Animation */
+.alert {
+  animation: slideInDown 0.4s ease-out;
+  border-radius: 8px;
+  border: none;
+}
+
+.alert-success {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: white;
+}
+
+.alert-warning {
+  background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+  color: white;
+}
